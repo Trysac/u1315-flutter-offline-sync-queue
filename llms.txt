@@ -1,0 +1,16 @@
+# flutter-offline-sync-queue
+
+> Offline sync queue for Flutter apps that persists operations, retries with backoff and resolves conflicts by strategy Dart package `trysac_flutter_offline_sync_queue`, MIT licensed, Dart >= 3.14, Dart SDK
+> libraries only.
+
+## Docs
+
+- [README](README.md): problem, install, usage example
+- [AGENTS](AGENTS.md): commands, folder map, conventions, limits
+- [Architecture](docs/ARCHITECTURE.md): shape of the library and its public API
+- [Testing](docs/TESTING.md): how to run and extend the tests
+
+## Optional
+
+- [Stack](docs/STACK.md): tools used and discarded
+- [Changelog](CHANGELOG.md): release history

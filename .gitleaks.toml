@@ -1,0 +1,12 @@
+# gitleaks configuration: default rules plus local-only paths that are never committed.
+title = "flutter-offline-sync-queue gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "pub and local tool output (ignored by git)"
+paths = [
+  '''(^|/)\.dart_tool/''',
+  '''(^|/)(build|coverage|doc/api)/''',
+]
