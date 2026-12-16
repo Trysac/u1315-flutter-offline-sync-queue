@@ -4,11 +4,11 @@
 
 | Tool | Why |
 |---|---|
-| Dart 3.14 | The current stable SDK; sound null safety, pure Dart (no Flutter). |
-| pub | The standard package manager; `pubspec.lock` committed with every package's SHA-256, installs with `--enforce-lockfile`. |
-| dart format | The SDK formatter (format gate), 120 columns. |
+| Dart >= 3.14 | The current stable SDK; sound null safety, pure Dart (no Flutter). |
+| pub | The standard package manager; `pubspec.lock` committed, installs with `--enforce-lockfile`. |
+| dart format | The SDK formatter (format gate). |
 | dart analyze + lints | The analyzer with strict casts, inference and raw types, the recommended lints and public API docs (lint gate). |
-| package:test + package:coverage | Tests and line coverage of `lib/` (read by the gate). |
+| package:test | Unit tests for clocks, operations, stores, retry policy, conflicts and the queue. |
 | kiri_check | Property tests with generators, a fixed seed and shrinking, integrated with package:test. |
 | dart doc | The docs gate builds the API documentation (`--dry-run`). |
 | Semgrep CE + OSV-Scanner | The factory's own rules; OSV advisories over `pubspec.lock`. |
