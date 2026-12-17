@@ -9,4 +9,5 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Add an offline sync queue with pluggable persistence, exponential backoff and conflict strategies.
 - Initial project structure from the factory utility template.

@@ -3,36 +3,33 @@
 ## Running
 
 ```sh
-dart test                    # tests, property tests included
-dart run scripts/check.dart  # every gate, as CI and the factory run it
+dart test
 ```
+
+Run one file with `dart test test/sync_queue_test.dart`.
 
 ## Policy
 
-- Line coverage of `lib/` (measured by package:coverage) must stay at or above 80 %; the gate
-  fails below it, every file of `lib/` with code must be loaded by a test, and
-  `// coverage:ignore-*` comments are refused.
-- Tests exercise the public API through `package:trysac_flutter_offline_sync_queue/trysac_flutter_offline_sync_queue.dart`. They
-  assert every observable effect: returned values, thrown errors (`throwsA`) and their messages.
-- Property tests state invariants such as idempotence or round trips with kiri_check's `property`
-  and `forAll`, always with a fixed `seed`, so every run checks the same cases.
-- Each bug fix starts with a failing test that reproduces it.
-- Tests are deterministic: no network, no wall clock, no dependence on order.
+- Tests import the public library through `package:trysac_flutter_offline_sync_queue/trysac_flutter_offline_sync_queue.dart` and exercise exported declarations.
+- Time-dependent tests use `ManualClock` instead of the wall clock; `SystemClock` is checked only for returning a UTC instant.
+- File-store tests create a temporary directory in `setUp` or with `Directory.systemTemp.createTemp` and delete it in `tearDown` or with `addTearDown`.
+- Property tests use `package:kiri_check` with `property`, `forAll` and the fixed seed `20260101`, so every run checks the same generated inputs and shrinks failures.
+- Tests use no network and no external service; the queue example simulates offline and online states with a local callback.
+- Assertions cover returned values, stored state, thrown error types and, where relevant, error messages and error codes.
 
 ## Tiers
 
-- Local tier (every gate run, coverage measured here): unit and property tests, plus conformance
-  on small fixtures kept in the repository.
-- CI tier: conformance that needs an external tool or a download. Tag the file with
-  `@Tags(['conformance'])` or the test with `tags: 'conformance'`; the tests gate excludes the tag
-  (`--exclude-tags conformance`) unless `scripts/check.dart` runs with `FABRICA_CI=1`, while the
-  analyzer always checks it. The CI `conformance` job sets `FABRICA_CI=1` and runs the full suite.
-  Tools are installed by the optional `ci/conformance-setup.sh` (bash, CI only; verify every
-  download against a pinned SHA-256), and tests pass `skip:` with a clear message when their tool
-  is missing.
+All tests currently live in `test/` and run in the local `dart test` suite. No test is tagged `conformance` and no test requires an external tool or download.
 
 ## Layout
 
-Tests live in `test/`, mirroring `lib/src/` (`test/<name>_test.dart`). Fixtures and golden files
-go in `test/fixtures/` (read them with paths relative to the package root, where `dart test`
-runs).
+Tests live in `test/` as `test/<name>_test.dart`. Current files:
+
+- `clock_test.dart` — `ManualClock` default epoch, UTC normalization, `advance`, rejection of negative durations, and `SystemClock` returning UTC.
+- `conflict_test.dart` — `SyncConflictException` frozen payload, size and version validation; `RetryWithPayload` validation; `ClientWinsStrategy`, `ServerWinsStrategy` and `CustomMergeStrategy`, including validation of the merged payload.
+- `operation_store_test.dart` — `InMemoryOperationStore` save/load/delete, oldest-entry eviction, replacement without eviction, identifier and `maxEntries` validation; `FileOperationStore` file naming, persistence across instances, missing directory, ignored non-JSON and `.tmp` files, newest-entry limiting, oversized files, invalid UTF-8, unbalanced and too-deep JSON, invalid JSON and operation objects, oversized saves, blocked directories, and configuration/identifier validation.
+- `retry_policy_test.dart` — exponential delays, multiplier use, `maxDelay` cap, large attempt counts, zero initial delay, attempt range checks and configuration validation.
+- `sync_operation_test.dart` — immutable and frozen payloads, UTC `createdAt`, identifier/type/attempt/error-code validation, rejected `failed` plus `nextAttemptAt`, payload size/depth/string limits, cyclic and unsupported JSON values, non-finite numbers, JSON round trip, invalid serialized operations, due checks, exponential backoff, retry with resolved payload, and `toString` not leaking payloads.
+- `sync_queue_test.dart` — persistence across restarts with in-memory and file stores, backoff with `ManualClock`, enqueue and duplicate/full handling, sorted immutable `operations`, replay deletion, batch limits, invalid replay and queue configuration, empty replay, all three conflict strategies, conflict-resolution failure, typed and fallback error codes, concurrent `replay`/`enqueue`/`load` rejection (`QueueBusyError`), duplicate and over-limit loads, `CallbackSyncExecutor`, and the offline-to-online replay example.
+- `text_test.dart` — `normalize` trimming and ASCII lower-casing, inner whitespace, `BlankInputError` for blank input and `ArgumentError` for empty input.
+- `text_properties_test.dart` — `normalize` idempotence, no surrounding whitespace and no ASCII upper-case letters, with a fixed seed.
