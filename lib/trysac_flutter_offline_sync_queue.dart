@@ -5,7 +5,6 @@
 /// configurable strategy.
 library;
 
-export 'src/blank_input_error.dart';
 export 'src/callback_sync_executor.dart';
 export 'src/clock.dart';
 export 'src/conflict.dart';
@@ -18,4 +17,3 @@ export 'src/sync_executor.dart';
 export 'src/sync_limits.dart';
 export 'src/sync_operation.dart';
 export 'src/sync_queue.dart';
-export 'src/text.dart';

@@ -26,12 +26,12 @@ caller code --> OfflineSyncQueue
 - **`ReplayResult`** reports `attempted`, `succeeded`, `failed`, `retried`, `discarded` and `isEmpty` for one replay batch.
 
 - **Public API**: every declaration exported by `lib/trysac_flutter_offline_sync_queue.dart`. Files of `lib/src/` that it does not export, and names starting with `_`, may change without a major version.
-- **Errors**: invalid input throws a documented `SyncQueueError` subtype such as `InvalidOperationError`, `PayloadTooLargeError`, `StorageError`, `QueueFullError`, `QueueBusyError` or `BlankInputError`. The library never prints, exits or changes global state.
+- **Errors**: invalid input throws a documented `SyncQueueError` subtype such as `InvalidOperationError`, `PayloadTooLargeError`, `StorageError`, `QueueFullError` or `QueueBusyError`. The library never prints, exits or changes global state.
 - **Side effects**: the library itself performs no network I/O. `FileOperationStore` performs file I/O only through the directory passed by the caller.
 
 ## Quality contract
 
-The public API is tested through `test/sync_queue_test.dart`, `test/sync_operation_test.dart`, `test/operation_store_test.dart`, `test/conflict_test.dart`, `test/retry_policy_test.dart`, `test/clock_test.dart`, `test/text_test.dart` and `test/text_properties_test.dart`. See [TESTING.md](TESTING.md).
+The public API is tested through `test/sync_queue_test.dart`, `test/sync_operation_test.dart`, `test/operation_store_test.dart`, `test/conflict_test.dart`, `test/retry_policy_test.dart` and `test/clock_test.dart`. See [TESTING.md](TESTING.md).
 
 ## Decisions
 

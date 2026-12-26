@@ -11,14 +11,13 @@ Mobile apps lose user actions when offline or when a request fails. This package
 
 ## Install
 
-The package is not published on pub.dev. Depend on a release tag:
+The package is not published on pub.dev. Depend on the repository:
 
 ```yaml
 dependencies:
   trysac_flutter_offline_sync_queue:
     git:
       url: https://github.com/Trysac/u1315-flutter-offline-sync-queue.git
-      ref: v0.1.0
 ```
 
 Requires Dart 3.14 or newer. Runtime dependencies: none outside the Dart SDK.
@@ -49,7 +48,6 @@ The public library is `package:trysac_flutter_offline_sync_queue/trysac_flutter_
 - `SyncOperationStatus` — `pending` and `failed`.
 - `ConflictStrategy` — `ClientWinsStrategy` (`client-wins`), `ServerWinsStrategy` (`server-wins`) and `CustomMergeStrategy` (`custom-merge`); each returns `RetryWithPayload` or `DiscardOperation`.
 - `ReplayResult` — `attempted`, `succeeded`, `failed`, `retried`, `discarded` and `isEmpty`.
-- `normalize(String)` — trims surrounding whitespace and lower-cases ASCII letters only; keeps inner whitespace.
 
 Limits and options:
 
@@ -70,7 +68,6 @@ Errors:
 - `QueueFullError`: enqueue or load would exceed `maxOperations`.
 - `QueueBusyError`: `load`, `replay` or `enqueue` is called while a load or replay is running.
 - `SyncConflictException`: executor-reported conflict with `code` `conflict`, a frozen `serverPayload` and an optional `serverVersion`.
-- `BlankInputError`: `normalize` received blank non-empty input, with message `input is blank`; empty input throws `ArgumentError`.
 
 ## How to verify
 
